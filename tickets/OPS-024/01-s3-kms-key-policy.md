@@ -1,6 +1,6 @@
 # OPS-024 · Checkpoint 1 · Why can the same reader open only one report?
 
-[Incident #25](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · Diagnosis recorded · Recovery and retest pending
+[Incident #25](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · Diagnosis recorded · [Consumer retest results](02-consumer-recovery.md) · [Study guide](README.md)
 
 ## What changed between the reports?
 
@@ -40,4 +40,4 @@ A useful distinction from [OPS-001](../OPS-001/01-caller-identity.md) is where t
 
 The two requests used different roles and needed different actions. I would check the identity making the failed request, compare the actual object encryption settings and verify the denied action in CloudTrail before changing access. [AWS guidance on SSE-KMS permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
 
-No permissions were changed during this checkpoint. A successful read with a matching checksum is still required before closing the incident.
+No permissions were changed during this checkpoint. [Checkpoint 2](02-consumer-recovery.md) records the later permission change and successful checksum comparison.

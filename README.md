@@ -2,7 +2,7 @@
 
 A 24-ticket interview course for a fictional Northstar operations team. Each exercise starts with a service concept and a real support question. Use the AWS console, reproduce the result with the CLI, then automate repeatable work with Python where it helps.
 
-[Start the S3 and KMS investigation](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · [OPS-001 results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327) · [Current issues](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues)
+[Study the S3 and KMS lab](tickets/OPS-024/README.md) · [OPS-001 results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327) · [Current issues](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues)
 
 ## Course order
 
@@ -40,7 +40,7 @@ Follow the step column. The original GitHub issue numbers and OPS identifiers st
 - [Check the caller identity](tickets/OPS-001/01-caller-identity.md)
 - [Explain the encryption on an S3 report](tickets/OPS-001/02-s3-object-encryption.md)
 - [Follow the Boto3 checks line by line](tickets/OPS-001/05-lambda-boto3.md) with the [Lambda source](python-automation/ops-001-inventory-reader/index.py)
-- [Diagnose the encrypted report failure](tickets/OPS-024/01-s3-kms-key-policy.md) and [verify the consumer recovered](tickets/OPS-024/02-consumer-recovery.md)
+- [Review the S3 and KMS interview questions](tickets/OPS-024/README.md#interview-practice), [diagnose the encrypted report failure](tickets/OPS-024/01-s3-kms-key-policy.md) and [verify the consumer recovered](tickets/OPS-024/02-consumer-recovery.md)
 
 Use fresh evidence for every new incident. Capture only sanitized findings, test both allowed and denied paths, and verify cleanup before closing the issue.
 
