@@ -42,3 +42,9 @@ Follow the step column. The original GitHub issue numbers and OPS identifiers st
 - [Follow the Boto3 checks line by line](tickets/OPS-001/05-lambda-boto3.md) with the [Lambda source](python-automation/ops-001-inventory-reader/index.py)
 
 Use fresh evidence for every new incident. Capture only sanitized findings, test both allowed and denied paths, and verify cleanup before closing the issue.
+
+## End-of-course cleanup
+
+The customer-managed KMS key and alias from [OPS-024](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) in Mumbai stay available for all 24 exercises. Other lab resources follow their own ticket cleanup plans. Keep access scoped to each exercise.
+
+After the last exercise, check for remaining data and backups that depend on this key, including copies in other Regions. Once those dependencies are retired or re-encrypted, remove the lab alias, schedule the key for deletion with a seven-day waiting period and verify its state. [AWS key deletion guidance](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html)
