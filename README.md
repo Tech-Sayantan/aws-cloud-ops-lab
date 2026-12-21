@@ -40,6 +40,7 @@ Follow the step column. The original GitHub issue numbers and OPS identifiers st
 - [Check the caller identity](tickets/OPS-001/01-caller-identity.md)
 - [Explain the encryption on an S3 report](tickets/OPS-001/02-s3-object-encryption.md)
 - [Follow the Boto3 checks line by line](tickets/OPS-001/05-lambda-boto3.md) with the [Lambda source](python-automation/ops-001-inventory-reader/index.py)
+- [Diagnose the encrypted report failure](tickets/OPS-024/01-s3-kms-key-policy.md) and [verify the consumer recovered](tickets/OPS-024/02-consumer-recovery.md)
 
 Use fresh evidence for every new incident. Capture only sanitized findings, test both allowed and denied paths, and verify cleanup before closing the issue.
 
