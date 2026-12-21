@@ -57,7 +57,7 @@ A 403 alone does not identify KMS. The consumer already knew the exact paths and
 
 ### 2. Compare both files from the CLI
 
-These read-only commands use this lab’s named profile and CloudFormation output while the stack exists. Run them in the same terminal. The first command finds the bucket so there is no ID to paste.
+The lab stack has been removed. These read-only commands are for a repeat exercise with the stack deployed. Run them in the same terminal. The first command finds the bucket so there is no ID to paste.
 
 ```bash
 bucket=$(aws cloudformation describe-stacks \
@@ -168,6 +168,6 @@ Record the outcome per file. Save failed keys durably so you can retry just thos
 
 Check the write condition. Our producer uses `IfNoneMatch="*"` to protect existing reports. An [occupied key can return 412](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html). Preserve that protection and arrange a controlled retest.
 
-## Where the lab stands
+## Final result
 
-The consumer recovered. [Issue #25](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) remains open for tag restoration, a safe producer retest, another consumer check and cleanup. Keep the customer-managed key and alias for later exercises. No dashboard refresh was verified.
+[Both roles passed the final test](02-consumer-recovery.md#final-retest-and-cleanup). The two original tags were restored. The stack, report bucket, test files, functions and execution roles were removed. The KMS key and alias remain available for later exercises. This lab verified the report pipeline through the consumer read. The downstream dashboard was outside the test.

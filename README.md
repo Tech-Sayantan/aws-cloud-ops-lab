@@ -2,7 +2,7 @@
 
 A 24-ticket interview course for a fictional Northstar operations team. Each exercise starts with a service concept and a real support question. Use the AWS console, reproduce the result with the CLI, then automate repeatable work with Python where it helps.
 
-[Study the S3 and KMS lab](tickets/OPS-024/README.md) · [OPS-001 results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327) · [Current issues](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues)
+[Start EC2 and Session Manager](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16) · [Study the S3 and KMS lab](tickets/OPS-024/README.md) · [OPS-001 results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327) · [Current issues](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues)
 
 ## Course order
 

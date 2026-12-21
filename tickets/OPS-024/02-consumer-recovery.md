@@ -35,9 +35,23 @@ The [Invoke API](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html) 
 
 Start with the response from the actual consumer. Check for a function error, then inspect both report statuses. Compare each byte count and checksum with the producer’s record. A file with the right length can still contain the wrong numbers.
 
-## Handover
+## Final retest and cleanup
 
-- The stack update also removed the lab and purpose tags. Restore the original values and verify them on the stack and resources.
-- The producer uses `IfNoneMatch="*"` to protect existing objects. A repeat upload to an occupied key can return [HTTP 412](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html). Arrange a controlled producer test before closing the incident.
-- If the permission must be rolled back, review a change set removing only `DecryptTodayViaS3` while preserving tags and retention settings. Expect the encrypted download to fail again unless another permission covers it.
-- Follow the ticket cleanup plan and retain the lab KMS key and alias for later exercises.
+**Can the producer still write without overwriting a report?** Its `IfNoneMatch="*"` condition [rejects a write to an occupied key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html). We kept that safeguard enabled throughout the retest.
+
+1. Restored both original tags through a CloudFormation change set that reused the deployed template. Verified the tags on the stack, bucket, key, both functions and both roles.
+2. Confirmed that the unversioned bucket held only the two expected synthetic reports. Checked their sizes, encryption settings and original SHA-256 values. Used [conditional deletes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-deletes.html) with the observed ETags so a changed object would stop the test.
+3. Ran the producer under its own role, then the consumer under its separate role. Confirmed the fresh objects’ encryption settings independently in S3.
+
+| Fresh file | S3 encryption | Producer | Consumer | SHA-256 vs original |
+| --- | --- | --- | --- | --- |
+| `yesterday.csv` | SSE-S3 | OK, 34 bytes | OK, 34 bytes | Match |
+| `today.csv` | SSE-KMS with the lab key | OK, 34 bytes | OK, 34 bytes | Match |
+
+**Recovery option during the incident.** A reviewed stack update could remove only `DecryptTodayViaS3`, preserving the original S3 access, tags and retention settings. That rollback would bring back the encrypted read failure unless another authorization covered it.
+
+**Cleanup verification.** We removed the two new reports and confirmed the bucket was empty. CloudFormation reached `DELETE_COMPLETE`. Its [retention settings](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html) kept the key, alias and bucket during stack deletion. We then checked the empty bucket again and deleted it separately.
+
+Independent lookups confirmed that the bucket, both Lambda functions and both IAM roles were gone. No matching Lambda log groups remained. The alias still resolved to the original enabled KMS key, with both tags and automatic rotation intact. No key deletion was scheduled.
+
+[Next exercise · EC2 and Session Manager](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16)
