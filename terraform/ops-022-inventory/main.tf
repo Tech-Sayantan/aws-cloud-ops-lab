@@ -59,3 +59,18 @@ output "inventory_volume_id" {
   description = "Compare this ID with the new disk's NVMe serial before any filesystem work."
   value       = aws_ebs_volume.inventory.id
 }
+
+output "inventory_volume_size" {
+  description = "Provisioned capacity of the inventory volume in GiB."
+  value       = aws_ebs_volume.inventory.size
+}
+
+output "inventory_volume_type" {
+  description = "EBS volume type used for inventory data."
+  value       = aws_ebs_volume.inventory.type
+}
+
+output "inventory_availability_zone" {
+  description = "Availability Zone of the inventory volume."
+  value       = aws_ebs_volume.inventory.availability_zone
+}
