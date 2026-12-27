@@ -19,6 +19,17 @@ variable "instance_id" {
   type        = string
 }
 
+variable "inventory_size_gib" {
+  description = "Start at 1 GiB. Set to 2 for the expansion and keep it there until teardown."
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = contains([1, 2], var.inventory_size_gib)
+    error_message = "Use 1 GiB for setup or 2 GiB for this lab's expansion."
+  }
+}
+
 provider "aws" {
   profile             = "sandbox"
   region              = "ap-south-1"
@@ -38,7 +49,7 @@ data "aws_instance" "lab" {
 resource "aws_ebs_volume" "inventory" {
   availability_zone = data.aws_instance.lab.availability_zone
   type              = "gp3"
-  size              = 1
+  size              = var.inventory_size_gib
   encrypted         = true
 
   tags = {
