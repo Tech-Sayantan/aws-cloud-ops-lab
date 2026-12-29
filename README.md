@@ -37,6 +37,7 @@ Follow the step column. The original GitHub issue numbers and OPS identifiers st
 
 ## Verified work
 
+- [Diagnose an Nginx 413 with Ansible](tickets/OPS-021/07-nginx-413-recovery.md) and [verify Terraform drift repair and teardown](tickets/OPS-021/08-terraform-drift-and-teardown.md)
 - [Check the caller identity](tickets/OPS-001/01-caller-identity.md)
 - [Explain the encryption on an S3 report](tickets/OPS-001/02-s3-object-encryption.md)
 - [Follow the Boto3 checks line by line](tickets/OPS-001/05-lambda-boto3.md) with the [Lambda source](python-automation/ops-001-inventory-reader/index.py)
