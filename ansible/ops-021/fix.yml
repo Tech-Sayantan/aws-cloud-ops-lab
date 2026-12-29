@@ -1,0 +1,25 @@
+---
+- name: Fix inventory uploads
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    upload_limit: "10m"
+
+  tasks:
+    - name: Allow only the old or approved limit
+      ansible.builtin.assert:
+        that: upload_limit in ['1m', '10m']
+
+    - name: Update the upload limit
+      ansible.builtin.lineinfile:
+        path: "{{ playbook_dir }}/nginx.conf"
+        regexp: '^\s*client_max_body_size\s+'
+        line: "            client_max_body_size {{ upload_limit }};"
+        validate: "nginx -t -e stderr -p {{ playbook_dir }}/ -c %s"
+      notify: Reload Nginx
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.command: "nginx -e stderr -p {{ playbook_dir }}/ -c nginx.conf -s reload"
