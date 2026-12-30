@@ -83,3 +83,11 @@ aws logs tail /aws/lambda/ops047-ebs-report \
 The owner was `inventory-team`. The retention hold took precedence over a savings estimate. For a live workload, retain the disk until the owner clears the hold, confirms the recovery requirement, and approves a change. Verify the backup and test a restore before an approved deletion. Recovery would require creating a new volume from the verified snapshot in the appropriate Availability Zone, attaching it and validating the data with the owner. A configuration export cannot restore disk contents.
 
 This disposable disk was created for the exercise. CloudTrail showed creation and tagging with no attachment event in the available history, and the volume had no attachments or snapshots at review. Lab teardown is separate from the application's recommendation. Check for the original volume ID after cleanup and review later billing data before claiming actual savings. No stopped-instance or Compute Optimizer assessment was performed.
+
+## Verified teardown
+
+After preserving the evidence, we removed the dedicated alarm, function, log group, SNS topic, and demo disk. The schedule had already deleted itself. We checked the two generated execution roles for other uses and removed both roles, their two dedicated managed policies and the reporting role's inline policy. The shared course KMS key and the default Scheduler group stayed outside the cleanup scope.
+
+**One detail worth remembering for interviews.** SNS reported that the topic no longer existed while the original email subscription was still queryable. We matched the subscription to the saved lab ARN, explicitly unsubscribed it and verified that the subscription lookup then returned `NotFound`. A final inventory also found no matching subscription. This is why we verify each resource after deletion.
+
+Fresh reads found no matching function, log group, alarm, schedule, topic, roles or managed policies. The original volume ID and lab tag returned no volumes. No owned snapshots or Recycle Bin volume remained for this disk. This verifies resource cleanup. We did not measure a change in the account's bill.
