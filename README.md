@@ -1,22 +1,30 @@
 # AWS Cloud Operations Lab
 
-This interview course follows a fictional operations team at Northstar through **31 tickets**. Each session covers one ticket. Use the first open issue in the practice order below to resume.
+Northstar is a fictional operations team. We practise its incidents in a real AWS sandbox and use case studies for scenarios that call for a design review or a recovery decision.
 
-[Interview practice](#interview-practice) · [All tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue) · [Open tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [Closed tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aclosed) · [Verified work](#verified-work)
+**[Continue with OPS-017 · Slow responses and high CPU](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18)** · [Review the ALB investigation](tickets/OPS-012/04-alb-health-incident.md) · [Practice order](#practice-order) · [Open tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [All 31 tickets](#ticket-reference)
 
 ## Interview practice
 
-**One ticket, one core question, one exercise.** Start with the symptom and explain just enough of the service to predict the cause. Run the smallest useful test. Justify the fix, verify the result and clean up. Finish with a 60-second incident explanation and two interview follow-ups. Send one combined result for review.
+**One full study day per ticket, from morning to evening.** The aim is to understand the service well enough to diagnose an unfamiliar version of the problem and explain the decisions aloud. The main exercise in the table is the day's starting point. The ticket defines the evidence and recovery goals.
 
-Use the console to locate evidence and the CLI to reproduce it when that comparison helps. Write Python for work worth repeating. Keep production variants, scaling and alternate designs in the debrief. An extra build belongs in a session only when it helps answer that ticket’s question.
+| Part of the day | What we do together | What the learner should be able to explain |
+| --- | --- | --- |
+| Morning · Understand the service | Read the ticket like an on-call engineer. Define unfamiliar terms in plain English, draw the actual architecture, trace a healthy request and identify who makes each decision. Predict what breaks if one component fails. | What each service owns, how the components interact and which symptom a failure would produce. |
+| Late morning · Build and inspect | Agree on the cost limit and cleanup scope. Walk through the console fields, map them to CLI output and explain the relevant Terraform, Linux or Python code line by line. The learner types and runs the code. | Why each choice matters, which defaults apply and how to prove the healthy baseline. |
+| Afternoon · Investigate and recover | Reproduce the reported failure or work through the supplied evidence. Rank competing explanations, pick a test that separates them and read the actual output. Make a reversible correction. Repeat the same workload and check the user outcome. | What ruled each alternative in or out, why the correction was safe and when to roll back. |
+| Late afternoon · Apply it in production | Change one assumption, such as traffic, permissions, release timing or dependency health. Discuss monitoring, failure isolation, cost, security and rollback. Add Boto3 or CI automation where it solves a real recurring task. | How a production response would differ, which decisions need approval and what to automate. |
+| Evening · Interview and review | Give an unprompted incident explanation, then answer follow-ups that change the evidence. Review the answers, correct misunderstandings and write study notes from the observed results. Verify teardown and update the issue. | A concise, honest interview story, a deeper technical explanation and a plan for the next variation. |
+
+Use long teaching blocks with room to ask questions. Pause when a result changes the diagnosis, when a decision has consequences or when the learner needs clarification. No need to report after every command. Release paid resources as soon as the practical work ends, even if the interview discussion continues.
 
 ### Practice order
 
-The 23 sessions below follow the original order of the open tickets at this revision. The eight earlier completions are revision material. Each issue retains its original production scenario. Record the actual scope and any simulated or deferred work before closing it.
+The course has 31 tickets. Eight were complete when this 23-day sequence began. Day 1 is complete, bringing the total to **9 closed and 22 remaining** at the OPS-012 review. The linked issues carry live status. Day numbers identify the learning order and do not schedule calendar events.
 
-| Session | Ticket | Format | Main exercise | Evidence of completion | Interview question |
+| Day | Ticket | Format | Main exercise | Evidence of completion | Interview question |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · ALB and EC2 | AWS lab | Compare the target reason with the response to the actual health probe. | See a healthy target and the right stock through the ALB. | Why might customers still get 200 while the target is unhealthy? |
+| 1 ✓ | [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · ALB and EC2 | AWS lab | Compare the target reason with the response to the actual health probe. | See a healthy target and the right stock through the ALB. | Why might customers still get 200 while the target is unhealthy? |
 | 2 | [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) · EC2 Auto Scaling | AWS lab | Reproduce one CPU spike under bounded load. Inspect scaling activity and desired versus healthy capacity. | Compare latency at the same request rate after one correction. | What would convince you that adding instances helps? |
 | 3 | [OPS-011](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12) · Route 53, ACM and HTTPS | Case | Trace the changed hostname through DNS, the listener and the certificate the client received. | Identify the mismatch and show how to verify the corrected hostname. | Why can DNS work while HTTPS fails? |
 | 4 | [OPS-043](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/44) · CloudWatch and SNS | AWS lab | Trace one missed CPU notification from the metric dimension through alarm history to the subscriber. | Trigger one controlled transition and confirm delivery. | How do you separate a missing datapoint from a failed notification? |
@@ -119,7 +127,7 @@ For a live lab, review the cost boundary and cleanup plan before applying. A cas
 
 ## Verified work
 
-- **ALB and EC2** — [Private inventory service and interview answers](tickets/OPS-012/03-private-inventory.md)
+- **ALB and EC2** — [Target groups](tickets/OPS-012/01-inventory-target-group.md), [networking](tickets/OPS-012/02-network-and-security-groups.md), [private service](tickets/OPS-012/03-private-inventory.md) and [the live 301 incident, recovery and interview guide](tickets/OPS-012/04-alb-health-incident.md)
 
 - **IAM and S3** — [Caller identity](tickets/OPS-001/01-caller-identity.md), [object encryption](tickets/OPS-001/02-s3-object-encryption.md), [Boto3 walkthrough](tickets/OPS-001/05-lambda-boto3.md), [Lambda source](python-automation/ops-001-inventory-reader/index.py) and [access test results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327)
 - **KMS** — [Interview questions](tickets/OPS-024/README.md#interview-practice), [key policy diagnosis](tickets/OPS-024/01-s3-kms-key-policy.md) and [consumer recovery](tickets/OPS-024/02-consumer-recovery.md)
