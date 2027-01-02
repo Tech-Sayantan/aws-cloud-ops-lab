@@ -1,123 +1,67 @@
 # AWS Cloud Operations Lab
 
-Northstar is a fictional operations team. We practise its incidents in a real AWS sandbox and use case studies for scenarios that call for a design review or a recovery decision.
+**Next exercise · [OPS-053 — Save a resource from an unexpected Terraform replacement](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54)**
 
-**[Continue with OPS-011 · HTTPS after a hostname change](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12)** · [Review the scaling incident](tickets/OPS-017/01-scaling-incident.md) · [Practice order](#practice-order) · [Open tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [All 31 tickets](#ticket-reference)
+[Four practical tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [Interview cases](#interview-cases) · [Previous work](#verified-work)
 
-## Interview practice
+Northstar is a fictional operations team. Our goal is to diagnose an incident, make one safe change and prove that the customer’s problem is fixed. The live labs use an AWS sandbox. The interview cases use supplied evidence and require no deployment.
 
-**One ticket at a time, at a flexible pace.** A ticket may fit in one sitting or continue across several shorter sessions. Keep the explanation thorough. Start each session with the current evidence and one question worth answering. End when there is a useful result to inspect together.
+## Practice order
 
-- **Understand the incident.** Explain the service in plain English. Trace a healthy request, then ask where the failure would first become visible.
-- **Practise the diagnosis.** Tan writes and runs the infrastructure. Trunks provides the application workload and can take over a lab when asked. Explain each meaningful line, compare console and CLI observations, and use Python for repeatable work. Test the most likely explanations against the evidence.
-- **Explain the decision.** Discuss how the fix, monitoring and rollback would work in production. Practise a short interview answer, then change one assumption and review the reasoning.
+Only four exercises remain in this repository. Each adds a skill that is hard to demonstrate by talking alone. Stop when the evidence in the last column is clear.
 
-Keep setup and code review separate from paid runtime when time is short. Start the AWS workload when there is enough time to measure, verify and clean up in one sitting. Leave one clear next action at a pause. Record verified results in study notes and update the issue when the work is complete.
+| Order | Ticket | What went wrong? | What to demonstrate |
+| ---: | --- | --- | --- |
+| 1 | [OPS-053](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54) · Terraform state | A refactor wants to replace a live object. | Move one binding and import a separate unmanaged object. Both IDs survive and the next plan is clean. |
+| 2 | [OPS-092](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/94) · Terraform CI | A valid network change breaks an application assumption. | Extend the existing module test in a GitHub Actions PR. Show a failing check and the corrected run, plus what Checkov caught. |
+| 3 | [OPS-044](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/45) · CloudTrail and Python | An inbound security group rule changed. | Read the event with Boto3, identify the rule and compare it with current access. Handle failure and duplicate events. |
+| 4 | [OPS-085](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/86) · Docker and ECR | The base was patched but the service still runs the old package. | Rebuild one dependent image. Verify its digest, package version, scan result, health and rollback path. |
 
-### Practice order
+**Why these four?** The first two turn previous Terraform experience into a safe state change and a working PR check. The third turns an audit event into a reliable Python finding. The fourth proves which image actually shipped. The separate EKS project covers live Kubernetes scaling and GitOps. Keep that practice in one place.
 
-The course has 31 tickets. Eight were complete when this sequence began. The first two tickets in this list, OPS-012 and OPS-017, are complete. Follow the linked issues for live status. The numbers below indicate order only.
+**How we work.** Tan writes and runs the infrastructure and operations code. Trunks supplies the application, explains the symptom, demonstrates the reasoning and reviews one set of results. Use the console and CLI together where they help. Agree on the cost boundary and teardown before any deployment. Write the lab report only after checking the actual result and cleanup. Keep secrets, state and account details out of Git.
 
-| Order | Ticket | Format | Main exercise | Evidence of completion | Interview question |
-| ---: | --- | --- | --- | --- | --- |
-| 1 ✓ | [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · ALB and EC2 | AWS lab | Compare the target reason with the response to the actual health probe. | See a healthy target and the right stock through the ALB. | Why might customers still get 200 while the target is unhealthy? |
-| 2 ✓ | [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) · EC2 Auto Scaling | AWS lab | Reproduce one CPU spike under bounded load. Inspect scaling activity and desired versus healthy capacity. | Compare latency at the same request rate after one correction. | What would convince you that adding instances helps? |
-| 3 | [OPS-011](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12) · Route 53, ACM and HTTPS | Case | Trace the changed hostname through DNS, the listener and the certificate the client received. | Identify the mismatch and show how to verify the corrected hostname. | Why can DNS work while HTTPS fails? |
-| 4 | [OPS-043](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/44) · CloudWatch and SNS | AWS lab | Trace one missed CPU notification from the metric dimension through alarm history to the subscriber. | Trigger one controlled transition and confirm delivery. | How do you separate a missing datapoint from a failed notification? |
-| 5 | [OPS-074](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/75) · CloudFront and WAF | Case | Trace one legitimate 403 to the edge, WAF or origin. | Choose a narrow correction and specify one allowed and one blocked request. | Which log establishes who returned the 403? |
-| 6 | [OPS-093](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/95) · VPC peering | AWS lab | Trace a package request in both directions across two VPCs. Repair one missing route. | Fetch the signed test package privately and confirm the access boundary. | Why can DNS succeed while HTTPS times out? |
-| 7 | [OPS-094](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/96) · PrivateLink | AWS lab | Follow one connection from the consumer endpoint to a single provider service. | Reach the catalog over the endpoint and verify the intended restriction. | What does an Available endpoint actually prove? |
-| 8 | [OPS-095](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/97) · Transit Gateway | AWS lab | Inspect the route table used by the incoming attachment. Correct one shared-service route. | Test both allowed paths and confirm development and production remain isolated. | How do association and propagation differ? |
-| 9 | [OPS-053](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54) · Terraform import and moves | Code | Compare an unmanaged resource with a tracked resource whose address changed. Use import or a moved block as appropriate. | Keep the same real resource IDs and obtain a clean follow-up plan. | When would import create a duplicate binding? |
-| 10 | [OPS-054](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/55) · Terraform state locking | Case | Reconcile a cancelled run with its lock owner and the last completed operation. | Explain a safe recovery sequence without clearing an active lock. | What evidence would justify force-unlock? |
-| 11 | [OPS-092](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/94) · Terraform testing | Code | Break one network module test in a PR and compare its result with a policy check. | Show a failing run and a corrected run. | Which IAM failure could a mocked provider miss? |
-| 12 | [OPS-078](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/79) · Jenkins to GitHub Actions | Code | Move one build and test stage and compare results for the same revision. | Prove the stage runs and explain the rollback path. | Where do OIDC, runner isolation and a SonarQube gate belong? |
-| 13 | [OPS-089](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/91) · Golden AMIs | AWS lab | Build one patched image using Packer and verify the package on a disposable instance. | Compare the running package version with the expected version. | How would you roll back a failed instance refresh? |
-| 14 | [OPS-085](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/86) · Docker and ECR | AWS lab | Patch a base image and rebuild one dependent image. | Verify the new digest and compare the relevant scan result. | Why can an application retain a vulnerable package after the base was patched? |
-| 15 | [OPS-038](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/39) · ECS and Fargate | AWS lab | Trace a single failed image pull using the stopped task reason. | Start a replacement task and verify the image it runs. | Which role pulls the image, and what else can prevent a pull? |
-| 16 | [OPS-060](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/61) · Argo CD and Helm | Case | Compare the desired Git revision with rollout conditions and events for a degraded workload. | Select a recovery revision and the checks for application recovery. | How can Synced and Degraded both be true? |
-| 17 | [OPS-090](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/92) · EKS scheduling | Kubernetes lab | Use one small workload to reproduce Pending pods after a scaling decision. Review the scheduler event. | Confirm the requested replicas become Ready and serve traffic. | Why might scheduling fail when average CPU is low? |
-| 18 | [OPS-044](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/45) · CloudTrail and Boto3 | Code | Extract the principal and exact security group rule from one event. Compare with the current rule. | Distinguish the recorded action from current access. | How far can you attribute an assumed-role session? |
-| 19 | [OPS-031](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/32) · RDS and Secrets Manager | Case | Trace a credential rotation through a connection pool and a fresh login. | Specify a continuity test and rollback condition. | Why might old connections work while new ones fail? |
-| 20 | [OPS-035](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/36) · SQS dead-letter queue | AWS lab | Identify one failed message and replay a synthetic example with an idempotency check. | Demonstrate one business effect across a duplicate delivery. | When is bulk replay risky? |
-| 21 | [OPS-034](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/35) · API Gateway and Lambda | AWS lab | Follow one failed API request from the route to the function. | Retest the failed route and one control request. | Did the request reach the function? |
-| 22 | [OPS-091](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/93) · Slow checkout | Incident drill | Trace one latency spike using a log query and aligned metrics. | Make a rollback decision and compare customer latency and errors. | How could connection waits increase while database CPU stays low? |
-| 23 | [OPS-077](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/78) · Regional disaster recovery | Tabletop | Walk through a regional outage, the writer switch and failback using a simulated timeline. | Calculate recovery time and data loss against the stated objectives. | What keeps both regions from accepting conflicting writes? |
+## Interview cases
 
-For a live lab, review the cost boundary and cleanup plan before applying. A case or tabletop uses supplied evidence. Label the conclusions as simulated. Record where a Kubernetes exercise actually ran. Write study notes after the work is verified.
+These twelve conversations can be read in any order. Pick one related to the job description or the lab in front of you. Each includes the clue, the reason for the next check, a recovery decision and a follow-up question. There is no separate build or completion checklist.
 
-**Earlier completions** · [OPS-001](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2) · [OPS-024](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · [OPS-015](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16) · [OPS-022](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/23) · [OPS-021](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/22) · [OPS-047](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/48) · [OPS-007](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/8) · [OPS-023](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/24). Revisit these through interview questions if a gap comes up.
+### Traffic, DNS and recovery
+
+- [OPS-011 · A new hostname fails TLS validation](interview/network.md#ops-011) — Which certificate did the ALB actually present?
+- [OPS-074 · CloudFront and WAF return 403](interview/network.md#ops-074) — Did the edge block the request or did the origin return the error?
+- [OPS-093 · VPC peering and private DNS](interview/network.md#ops-093) — If the name resolves, where can the reply still get lost?
+- [OPS-077 · Regional disaster recovery](interview/network.md#ops-077) — Can you meet the recovery targets while keeping one writer?
+
+### Monitoring and databases
+
+- [OPS-043 · CloudWatch and SNS](interview/operations.md#ops-043) — Did the alarm see the same data as the dashboard?
+- [OPS-091 · Slow checkout after a release](interview/operations.md#ops-091) — Where did the request spend its time?
+- [OPS-031 · RDS and Secrets Manager](interview/operations.md#ops-031) — Why would old connections work and new ones fail?
+
+### Delivery and containers
+
+- [OPS-054 · A Terraform workflow was cancelled](interview/delivery.md#ops-054) — What would prove the lock is stale?
+- [OPS-078 · Jenkins to GitHub Actions](interview/delivery.md#ops-078) — How can you prove the same release can be built and rolled back safely?
+- [OPS-038 · ECS cannot pull an image](interview/delivery.md#ops-038) — Did the task fail before the app started?
+- [OPS-060 · Argo CD and Helm](interview/delivery.md#ops-060) — How can Git match while the service is down?
+- [OPS-090 · EKS Pods stay Pending](interview/delivery.md#ops-090) — Why can the scheduler reject a Pod when measured CPU is low?
 
 ## Ticket reference
 
+The original 31 issues break down into 10 previously completed tickets, 4 open labs, 12 interview cases and 5 retired projects. Only the four open labs require practical work here. Closing a build as *not planned* records a scope decision. It does not certify that a lab was performed or an interview case mastered.
+
 <details>
-<summary>All 31 original tickets in course order</summary>
+<summary>Previous work and retired projects</summary>
 
-### Access, storage and automation
+**Previously completed** · [OPS-001](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2) · [OPS-024](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · [OPS-015](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16) · [OPS-022](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/23) · [OPS-021](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/22) · [OPS-047](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/48) · [OPS-007](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/8) · [OPS-023](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/24) · [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18)
 
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 1 | [OPS-001 · #2](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2) | IAM, STS and S3 | Grant one team read access and prove that an out-of-scope request fails |
-| 2 | [OPS-024 · #25](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) | S3 and KMS | Find out why a consumer can read yesterday’s report but cannot decrypt today’s |
-| 3 | [OPS-015 · #16](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16) | EC2 and Systems Manager | Restore Session Manager access to an instance that appears offline |
-| 4 | [OPS-022 · #23](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/23) | EBS and Linux | Expand a data disk at 95% utilization, grow the filesystem and verify a snapshot restore |
-| 5 | [OPS-021 · #22](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/22) | Ansible and Nginx | Fix failed uploads, verify an idempotent rollout and rehearse rollback |
-| 6 | [OPS-047 · #48](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/48) | EBS, Lambda, Boto3 and EventBridge | Schedule an idle-volume report, respect retention holds and verify SNS delivery |
-| 7 | [OPS-007 · #8](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/8) | VPC and S3 | Restore a private instance’s downloads through an S3 gateway endpoint |
+The following builds are outside the current AWS DevOps track. Reconsider one if a target role specifically requires it.
 
-### Traffic, scaling and monitoring
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 8 | [OPS-012 · #13](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) | ALB and EC2 | Diagnose unhealthy targets and verify both the health check and a client request |
-| 9 | [OPS-017 · #18](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) | EC2 Auto Scaling and Linux | Trace slow responses and high CPU when the group fails to add healthy capacity |
-| 10 | [OPS-011 · #12](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12) | Route 53, ACM and ALB | Recover HTTPS after a hostname change and verify the certificate clients receive |
-| 11 | [OPS-043 · #44](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/44) | CloudWatch and SNS | Find the missing CPU alert and confirm delivery to the intended subscriber |
-| 12 | [OPS-074 · #75](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/75) | CloudFront and WAF | Locate the source of unexpected HTTP 403 responses and test a narrow fix |
-
-### Private connectivity across VPCs
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 13 | [OPS-093 · #95](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/95) | VPC peering, Route 53 and EC2 | Repair the return route so a private instance can install a signed package from an internal repository |
-| 14 | [OPS-094 · #96](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/96) | AWS PrivateLink, interface endpoints and NLB | Publish only the package catalog and resolve a client timeout despite an available endpoint |
-| 15 | [OPS-095 · #97](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/97) | Transit Gateway and Terraform | Restore production access to shared services while keeping development and production isolated |
-
-### Terraform, CI/CD and EC2 images
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 16 | [OPS-053 · #54](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54) | Terraform import and refactoring | Adopt an unmanaged resource and move an existing one without unintended replacement |
-| 17 | [OPS-054 · #55](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/55) | Terraform state | Investigate a lock after a cancelled deployment and reconcile a partial apply |
-| 18 | [OPS-092 · #94](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/94) | Terraform and GitHub Actions | Gate changes with mocked tests, TFLint, Checkov and Gitleaks. Run approved AWS integration tests with Boto3 and pytest, then verify cleanup |
-| 19 | [OPS-078 · #79](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/79) | Jenkins, GitHub Actions and IAM | Migrate a pipeline with OIDC, a self-hosted runner and a SonarQube quality gate |
-| 20 | [OPS-089 · #91](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/91) | Packer, Ansible and EC2 Auto Scaling | Build and patch a Golden AMI, then use Terraform and GitHub Actions to test Instance Refresh and rollback |
-
-### Containers and Kubernetes
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 21 | [OPS-085 · #86](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/86) | Docker and ECR | Patch a base image, rebuild dependent services and verify deployed image digests |
-| 22 | [OPS-038 · #39](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/39) | ECS on Fargate | Recover a task that cannot pull its container image |
-| 23 | [OPS-060 · #61](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/61) | EKS, Helm and Argo CD | Diagnose a synced but unhealthy release and verify a Git-based rollback |
-| 24 | [OPS-090 · #92](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/92) | EKS and autoscaling | Find out why new Pods stay Pending after the Horizontal Pod Autoscaler requests more replicas |
-
-### Audit, application dependencies and incident response
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 25 | [OPS-044 · #45](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/45) | CloudTrail, EC2 and Boto3 | Trace a security group rule change, check the current rule and design an alert |
-| 26 | [OPS-031 · #32](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/32) | RDS and Secrets Manager | Rotate credentials and test both existing and new database connections |
-| 27 | [OPS-035 · #36](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/36) | SQS and Lambda | Investigate a growing dead-letter queue and replay a sample without duplicate effects |
-| 28 | [OPS-034 · #35](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/35) | API Gateway and Lambda | Trace a failed request across the gateway and function after a deployment |
-| 29 | [OPS-091 · #93](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/93) | ALB, CloudWatch and RDS | Investigate slow checkout despite healthy targets, decide whether to roll back and verify customer recovery |
-
-### Data recovery and disaster recovery
-
-| Step | Ticket | Services and tools | Exercise |
-| ---: | --- | --- | --- |
-| 30 | [OPS-023 · #24](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/24) | S3 Versioning | Recover the requested version of a deleted report and verify its checksum |
-| 31 | [OPS-077 · #78](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/78) | Cross-Region disaster recovery | Rehearse failover and failback, then compare downtime and data loss with recovery objectives |
+- [OPS-089](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/91) · Golden AMI rollout with Packer — Keep the Ansible rollout and Auto Scaling evidence already available. A separate image factory is useful for a fleet engineering role.
+- [OPS-094](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/96) · PrivateLink endpoint service — The current course covers private connectivity through the S3 endpoint lab and the peering case. Publishing an endpoint service can wait for a role that owns one.
+- [OPS-095](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/97) · Transit Gateway segmentation — Building a routing hub has a high setup cost for this track. Return routing is covered in the peering case.
+- [OPS-034](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/35) · API Gateway route recovery — The existing Lambda and ALB exercises already practise separating invocation problems from application errors. A dedicated API Gateway drill can wait for a serverless role.
+- [OPS-035](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/36) · SQS dead-letter queue replay — A safe replay exercise needs message ownership and duplicate handling. Save that work for a role that operates queues.
 
 </details>
 
