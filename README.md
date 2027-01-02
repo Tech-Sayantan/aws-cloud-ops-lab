@@ -2,26 +2,26 @@
 
 Northstar is a fictional operations team. We practise its incidents in a real AWS sandbox and use case studies for scenarios that call for a design review or a recovery decision.
 
-**[Continue with OPS-017 · Slow responses and high CPU](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18)** · [Review the ALB investigation](tickets/OPS-012/04-alb-health-incident.md) · [Practice order](#practice-order) · [Open tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [All 31 tickets](#ticket-reference)
+**[Continue with OPS-011 · HTTPS after a hostname change](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12)** · [Review the scaling incident](tickets/OPS-017/01-scaling-incident.md) · [Practice order](#practice-order) · [Open tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [All 31 tickets](#ticket-reference)
 
 ## Interview practice
 
 **One ticket at a time, at a flexible pace.** A ticket may fit in one sitting or continue across several shorter sessions. Keep the explanation thorough. Start each session with the current evidence and one question worth answering. End when there is a useful result to inspect together.
 
 - **Understand the incident.** Explain the service in plain English. Trace a healthy request, then ask where the failure would first become visible.
-- **Practise the diagnosis.** The learner writes and runs the code. Explain each meaningful line, compare console and CLI observations, and use Python for repeatable work. Test the most likely explanations against the evidence.
+- **Practise the diagnosis.** Tan writes and runs the infrastructure. Trunks provides the application workload and can take over a lab when asked. Explain each meaningful line, compare console and CLI observations, and use Python for repeatable work. Test the most likely explanations against the evidence.
 - **Explain the decision.** Discuss how the fix, monitoring and rollback would work in production. Practise a short interview answer, then change one assumption and review the reasoning.
 
 Keep setup and code review separate from paid runtime when time is short. Start the AWS workload when there is enough time to measure, verify and clean up in one sitting. Leave one clear next action at a pause. Record verified results in study notes and update the issue when the work is complete.
 
 ### Practice order
 
-The course has 31 tickets. Eight were complete when this sequence began. The first ticket in this list, OPS-012, is also complete. Follow the linked issues for live status. The numbers below indicate order only.
+The course has 31 tickets. Eight were complete when this sequence began. The first two tickets in this list, OPS-012 and OPS-017, are complete. Follow the linked issues for live status. The numbers below indicate order only.
 
 | Order | Ticket | Format | Main exercise | Evidence of completion | Interview question |
 | ---: | --- | --- | --- | --- | --- |
 | 1 ✓ | [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · ALB and EC2 | AWS lab | Compare the target reason with the response to the actual health probe. | See a healthy target and the right stock through the ALB. | Why might customers still get 200 while the target is unhealthy? |
-| 2 | [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) · EC2 Auto Scaling | AWS lab | Reproduce one CPU spike under bounded load. Inspect scaling activity and desired versus healthy capacity. | Compare latency at the same request rate after one correction. | What would convince you that adding instances helps? |
+| 2 ✓ | [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) · EC2 Auto Scaling | AWS lab | Reproduce one CPU spike under bounded load. Inspect scaling activity and desired versus healthy capacity. | Compare latency at the same request rate after one correction. | What would convince you that adding instances helps? |
 | 3 | [OPS-011](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/12) · Route 53, ACM and HTTPS | Case | Trace the changed hostname through DNS, the listener and the certificate the client received. | Identify the mismatch and show how to verify the corrected hostname. | Why can DNS work while HTTPS fails? |
 | 4 | [OPS-043](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/44) · CloudWatch and SNS | AWS lab | Trace one missed CPU notification from the metric dimension through alarm history to the subscriber. | Trigger one controlled transition and confirm delivery. | How do you separate a missing datapoint from a failed notification? |
 | 5 | [OPS-074](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/75) · CloudFront and WAF | Case | Trace one legitimate 403 to the edge, WAF or origin. | Choose a narrow correction and specify one allowed and one blocked request. | Which log establishes who returned the 403? |
@@ -123,6 +123,7 @@ For a live lab, review the cost boundary and cleanup plan before applying. A cas
 
 ## Verified work
 
+- **EC2 Auto Scaling and Linux** — [Why reports slowed down, how to prove the fix and what to say in an interview](tickets/OPS-017/01-scaling-incident.md)
 - **ALB and EC2** — [Target groups](tickets/OPS-012/01-inventory-target-group.md), [networking](tickets/OPS-012/02-network-and-security-groups.md), [private service](tickets/OPS-012/03-private-inventory.md) and [the live 301 incident, recovery and interview guide](tickets/OPS-012/04-alb-health-incident.md)
 
 - **IAM and S3** — [Caller identity](tickets/OPS-001/01-caller-identity.md), [object encryption](tickets/OPS-001/02-s3-object-encryption.md), [Boto3 walkthrough](tickets/OPS-001/05-lambda-boto3.md), [Lambda source](python-automation/ops-001-inventory-reader/index.py) and [access test results](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2#issuecomment-7914966327)
