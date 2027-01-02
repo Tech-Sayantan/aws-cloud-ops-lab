@@ -6,23 +6,19 @@ Northstar is a fictional operations team. We practise its incidents in a real AW
 
 ## Interview practice
 
-**One full study day per ticket, from morning to evening.** The aim is to understand the service well enough to diagnose an unfamiliar version of the problem and explain the decisions aloud. The main exercise in the table is the day's starting point. The ticket defines the evidence and recovery goals.
+**One ticket at a time, at a flexible pace.** A ticket may fit in one sitting or continue across several shorter sessions. Keep the explanation thorough. Start each session with the current evidence and one question worth answering. End when there is a useful result to inspect together.
 
-| Part of the day | What we do together | What the learner should be able to explain |
-| --- | --- | --- |
-| Morning · Understand the service | Read the ticket like an on-call engineer. Define unfamiliar terms in plain English, draw the actual architecture, trace a healthy request and identify who makes each decision. Predict what breaks if one component fails. | What each service owns, how the components interact and which symptom a failure would produce. |
-| Late morning · Build and inspect | Agree on the cost limit and cleanup scope. Walk through the console fields, map them to CLI output and explain the relevant Terraform, Linux or Python code line by line. The learner types and runs the code. | Why each choice matters, which defaults apply and how to prove the healthy baseline. |
-| Afternoon · Investigate and recover | Reproduce the reported failure or work through the supplied evidence. Rank competing explanations, pick a test that separates them and read the actual output. Make a reversible correction. Repeat the same workload and check the user outcome. | What ruled each alternative in or out, why the correction was safe and when to roll back. |
-| Late afternoon · Apply it in production | Change one assumption, such as traffic, permissions, release timing or dependency health. Discuss monitoring, failure isolation, cost, security and rollback. Add Boto3 or CI automation where it solves a real recurring task. | How a production response would differ, which decisions need approval and what to automate. |
-| Evening · Interview and review | Give an unprompted incident explanation, then answer follow-ups that change the evidence. Review the answers, correct misunderstandings and write study notes from the observed results. Verify teardown and update the issue. | A concise, honest interview story, a deeper technical explanation and a plan for the next variation. |
+- **Understand the incident.** Explain the service in plain English. Trace a healthy request, then ask where the failure would first become visible.
+- **Practise the diagnosis.** The learner writes and runs the code. Explain each meaningful line, compare console and CLI observations, and use Python for repeatable work. Test the most likely explanations against the evidence.
+- **Explain the decision.** Discuss how the fix, monitoring and rollback would work in production. Practise a short interview answer, then change one assumption and review the reasoning.
 
-Use long teaching blocks with room to ask questions. Pause when a result changes the diagnosis, when a decision has consequences or when the learner needs clarification. No need to report after every command. Release paid resources as soon as the practical work ends, even if the interview discussion continues.
+Keep setup and code review separate from paid runtime when time is short. Start the AWS workload when there is enough time to measure, verify and clean up in one sitting. Leave one clear next action at a pause. Record verified results in study notes and update the issue when the work is complete.
 
 ### Practice order
 
-The course has 31 tickets. Eight were complete when this 23-day sequence began. Day 1 is complete, bringing the total to **9 closed and 22 remaining** at the OPS-012 review. The linked issues carry live status. Day numbers identify the learning order and do not schedule calendar events.
+The course has 31 tickets. Eight were complete when this sequence began. The first ticket in this list, OPS-012, is also complete. Follow the linked issues for live status. The numbers below indicate order only.
 
-| Day | Ticket | Format | Main exercise | Evidence of completion | Interview question |
+| Order | Ticket | Format | Main exercise | Evidence of completion | Interview question |
 | ---: | --- | --- | --- | --- | --- |
 | 1 ✓ | [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · ALB and EC2 | AWS lab | Compare the target reason with the response to the actual health probe. | See a healthy target and the right stock through the ALB. | Why might customers still get 200 while the target is unhealthy? |
 | 2 | [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18) · EC2 Auto Scaling | AWS lab | Reproduce one CPU spike under bounded load. Inspect scaling activity and desired versus healthy capacity. | Compare latency at the same request rate after one correction. | What would convince you that adding instances helps? |
