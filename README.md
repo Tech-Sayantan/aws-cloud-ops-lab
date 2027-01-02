@@ -2,7 +2,7 @@
 
 **Next exercise · [OPS-053 — Save a resource from an unexpected Terraform replacement](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54)**
 
-[Five practical tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [Five study guides](#study-guides) · [Interview cases](#interview-cases) · [Previous work](#verified-work)
+[Five practical tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [17 study guides](#study-guides) · [12 incident walkthroughs](#interview-cases) · [Previous work](#verified-work)
 
 Northstar is a fictional operations team. Our goal is to diagnose an incident, make one safe change and prove that the customer’s problem is fixed. The live labs use an AWS sandbox. The interview cases use supplied evidence and require no deployment.
 
@@ -24,7 +24,13 @@ Five hands-on exercises remain in this repository. Each adds a skill that is har
 
 ## Study guides
 
-Start with the symptom closest to your interview. Follow the example, predict the next observation, then try the interview questions aloud before reading the answers. Each guide includes a worked failure, a recovery decision and code you can inspect without an AWS account.
+Choose a question you find hard to explain. For a first pass, read the incident, stop at the first clue and say which check you would run and why. Then follow the code and compare your answer with the example. For a second pass, use **Quick revision** and explain the fix without looking.
+
+[Infrastructure and APIs](#infrastructure-and-apis) · [Traffic, DNS and recovery](#traffic-dns-and-recovery) · [Monitoring and databases](#monitoring-and-databases) · [Delivery and containers](#delivery-and-containers)
+
+### Infrastructure and APIs
+
+These five guides connect common AWS design choices to incidents you may see on call.
 
 | Guide | Question to take into the interview | Reference code | Mode |
 | --- | --- | --- | --- |
@@ -36,36 +42,47 @@ Start with the symptom closest to your interview. Follow the example, predict th
 
 **Quick review before an interview.** Read PrivateLink and Transit Gateway together if the question is about connecting networks. Read API Gateway and SQS together if the question is about when a request really finished. Pair Golden AMIs with the [Auto Scaling investigation](tickets/OPS-017/01-scaling-incident.md) if the role involves patching a fleet.
 
-From the repository root, the optional command below runs the five Python demonstrations and their checks locally. It uses Python 3.9 or newer and makes no cloud calls. It does not run Packer, Ansible or Terraform.
+### Try an example offline
+
+From the repository root, run **one** command below with Python 3.9 or newer. The first replays the cancelled Terraform apply. The second runs all 17 examples and their checks. Both use only the Python standard library. They need no AWS credentials and make no cloud calls.
 
 ```bash
+python3 -B study/check_examples.py 054
 python3 -B study/check_examples.py
 ```
 
+The optional [real TLS handshake](study/ops-011/handshake.py) and [Helm rendering exercise](study/ops-060/README.md) have separate instructions in their guides. Commands for inspecting an existing AWS environment are for reference.
+
 ## Interview cases
 
-These twelve conversations can be read in any order. Pick one related to the job description or the lab in front of you. Each includes the clue, the reason for the next check, a recovery decision and a follow-up question. There is no separate build or completion checklist.
+Each of these twelve incidents has a full guide, a Python example with tests and a shorter revision sheet. No deployment is required. If you're preparing for the [next Terraform lab](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54), start with [the cancelled apply](study/ops-054/README.md).
 
 ### Traffic, DNS and recovery
 
-- [OPS-011 · A new hostname fails TLS validation](interview/network.md#ops-011) — Which certificate did the ALB actually present?
-- [OPS-074 · CloudFront and WAF return 403](interview/network.md#ops-074) — Did the edge block the request or did the origin return the error?
-- [OPS-093 · VPC peering and private DNS](interview/network.md#ops-093) — If the name resolves, where can the reply still get lost?
-- [OPS-077 · Regional disaster recovery](interview/network.md#ops-077) — Can you meet the recovery targets while keeping one writer?
+| Full guide | Interview question | Code | Quick revision |
+| --- | --- | --- | --- |
+| [OPS-011 · A new hostname fails TLS validation](study/ops-011/README.md) | Which certificate did the ALB actually present? | [Python](study/ops-011/demo.py) · [TLS](study/ops-011/handshake.py) | [Review](interview/network.md#ops-011) |
+| [OPS-074 · CloudFront and WAF return 403](study/ops-074/README.md) | Did the edge block the request or did the origin return the error? | [Python](study/ops-074/demo.py) | [Review](interview/network.md#ops-074) |
+| [OPS-093 · VPC peering and private DNS](study/ops-093/README.md) | If the name resolves, where can the reply still get lost? | [Python](study/ops-093/demo.py) | [Review](interview/network.md#ops-093) |
+| [OPS-077 · Regional disaster recovery](study/ops-077/README.md) | Can you meet the recovery targets while keeping one writer? | [Python](study/ops-077/demo.py) | [Review](interview/network.md#ops-077) |
 
 ### Monitoring and databases
 
-- [OPS-043 · CloudWatch and SNS](interview/operations.md#ops-043) — Did the alarm see the same data as the dashboard?
-- [OPS-091 · Slow checkout after a release](interview/operations.md#ops-091) — Where did the request spend its time?
-- [OPS-031 · RDS and Secrets Manager](interview/operations.md#ops-031) — Why would old connections work and new ones fail?
+| Full guide | Interview question | Code | Quick revision |
+| --- | --- | --- | --- |
+| [OPS-043 · CloudWatch and SNS](study/ops-043/README.md) | Did the alarm see the same data as the dashboard? | [Python](study/ops-043/demo.py) | [Review](interview/operations.md#ops-043) |
+| [OPS-091 · Slow checkout after a release](study/ops-091/README.md) | Where did the request spend its time? | [Python](study/ops-091/demo.py) | [Review](interview/operations.md#ops-091) |
+| [OPS-031 · RDS and Secrets Manager](study/ops-031/README.md) | Why would old connections work and new ones fail? | [Python](study/ops-031/demo.py) | [Review](interview/operations.md#ops-031) |
 
 ### Delivery and containers
 
-- [OPS-054 · A Terraform workflow was cancelled](interview/delivery.md#ops-054) — What would prove the lock is stale?
-- [OPS-078 · Jenkins to GitHub Actions](interview/delivery.md#ops-078) — How can you prove the same release can be built and rolled back safely?
-- [OPS-038 · ECS cannot pull an image](interview/delivery.md#ops-038) — Did the task fail before the app started?
-- [OPS-060 · Argo CD and Helm](interview/delivery.md#ops-060) — How can Git match while the service is down?
-- [OPS-090 · EKS Pods stay Pending](interview/delivery.md#ops-090) — Why can the scheduler reject a Pod when measured CPU is low?
+| Full guide | Interview question | Code | Quick revision |
+| --- | --- | --- | --- |
+| [OPS-054 · A Terraform workflow was cancelled](study/ops-054/README.md) | What would prove the lock is stale? | [Python](study/ops-054/demo.py) | [Review](interview/delivery.md#ops-054) |
+| [OPS-078 · Jenkins to GitHub Actions](study/ops-078/README.md) | How can you prove the same release can be built and rolled back safely? | [Python](study/ops-078/demo.py) · [Workflow](study/ops-078/parity.yml.example) | [Review](interview/delivery.md#ops-078) |
+| [OPS-038 · ECS cannot pull an image](study/ops-038/README.md) | Did the task fail before the app started? | [Python](study/ops-038/demo.py) | [Review](interview/delivery.md#ops-038) |
+| [OPS-060 · Argo CD and Helm](study/ops-060/README.md) | How can Git match while the service is down? | [Python](study/ops-060/demo.py) · [Helm](study/ops-060/chart/) | [Review](interview/delivery.md#ops-060) |
+| [OPS-090 · EKS Pods stay Pending](study/ops-090/README.md) | Why can the scheduler reject a Pod when measured CPU is low? | [Python](study/ops-090/demo.py) | [Review](interview/delivery.md#ops-090) |
 
 ## Ticket reference
 

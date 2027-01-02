@@ -4,6 +4,8 @@ Four interview walkthroughs. The same customer can report “the site is down”
 
 ## OPS-011
 
+[Full study guide](../study/ops-011/README.md) · [Runnable example](../study/ops-011/demo.py)
+
 ### The old address works. The staging address gives a certificate warning.
 
 Imagine renaming a site on Friday. The developer shows you the new DNS record and says the change worked. On Monday a tester sends a screenshot of a certificate warning. The app logs contain no request for the new address. Would you restart the application?
@@ -29,6 +31,8 @@ The temporary test certificate covered `*.northstar.example`. The star can stand
 
 ## OPS-074
 
+[Full study guide](../study/ops-074/README.md) · [Runnable example](../study/ops-074/demo.py)
+
 **Who rejected the invoice upload?** In this simulated incident, customers can still view invoices. Uploading a PDF to `POST /invoices` started returning 403 after an edge policy change.
 
 CloudFront receives the request. AWS WAF can inspect it there, before CloudFront forwards it to an Application Load Balancer (ALB) and the application. A customer sees a [403 through CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-403-permission-denied.html) whether WAF blocked the upload or the application denied access.
@@ -44,6 +48,8 @@ This explains why viewing invoices still works. The new rule checks POST request
 **What if WAF logged `ALLOW`?** I'd trace the same request through the ALB and application logs. An application authorization denial for that request would move the investigation to the user's permissions. Missing logs alone prove little.
 
 ## OPS-093
+
+[Full study guide](../study/ops-093/README.md) · [Runnable example](../study/ops-093/demo.py)
 
 **The package name resolves. Why does installation time out?** In this simulated case, a new EC2 instance at `10.10.1.8` resolves `packages.northstar.internal` to `10.20.2.9`. Its package manager times out connecting to TCP port 443. VPC peering shows `Active`.
 
@@ -63,6 +69,8 @@ For proof, a fresh private instance should download metadata and install the exp
 **Can a third VPC use this peer as a shortcut?** No. [Peering is one-to-one](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html). Connecting A to B and B to C gives A no route through B to C.
 
 ## OPS-077
+
+[Full study guide](../study/ops-077/README.md) · [Runnable example](../study/ops-077/demo.py)
 
 **The standby homepage loads. Can we declare recovery?** In this simulated regional outage, customers need to create an order and retrieve its receipt. A static homepage could pass while the database rejects every write.
 

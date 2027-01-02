@@ -1,0 +1,4 @@
+apiVersion: v2
+name: inventory
+description: Offline template exercise for OPS-060. The image is fictional.
+version: 0.1.0

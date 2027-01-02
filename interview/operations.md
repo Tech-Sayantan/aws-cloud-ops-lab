@@ -4,6 +4,8 @@ These are simulated interview cases. In each one, a dashboard tells the truth ab
 
 ## OPS-043
 
+[Full study guide](../study/ops-043/README.md) · [Runnable example](../study/ops-043/demo.py)
+
 ### CPU hit 95%. Why did nobody receive an email?
 
 A replacement EC2 instance has minute averages of 91%, 95% and 93%. The on-call alarm requires two of three minutes above 80%. It shows `INSUFFICIENT_DATA`. Someone sends a test email through SNS and it arrives.
@@ -21,6 +23,8 @@ In the real [OPS-017 experiment](https://github.com/Tech-Sayantan/aws-cloud-ops-
 **What should silence mean?** A running host should report regularly. Investigate gaps separately. For a counter published only on errors, [treating missing data as healthy](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html) can make sense if a separate signal proves the publisher is alive.
 
 ## OPS-091
+
+[Full study guide](../study/ops-091/README.md) · [Runnable example](../study/ops-091/demo.py)
 
 ### Checkout slows down while every target stays healthy
 
@@ -45,6 +49,8 @@ The trace shows 2,820 ms waiting for a connection and 35 ms running SQL. The rel
 **Why avoid adding replicas immediately?** Each replica can open another pool. That may exhaust the database's remaining connections. At comparable traffic, verify that pool waits, p95 and errors recover. Reconcile orders by request ID because a timed-out checkout may already have committed.
 
 ## OPS-031
+
+[Full study guide](../study/ops-031/README.md) · [Runnable example](../study/ops-031/demo.py)
 
 ### Password rotation succeeded. Why did orders fail later?
 

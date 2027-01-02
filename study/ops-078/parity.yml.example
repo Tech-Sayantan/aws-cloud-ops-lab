@@ -1,0 +1,34 @@
+# Teaching fixture only. No checkout, secrets, cloud credentials or deployment.
+name: Rehearse a quality gate
+on:
+  workflow_dispatch:
+    inputs:
+      verdict:
+        description: Simulated analysis result
+        type: choice
+        options: [ERROR, TIMEOUT, OK]
+        required: true
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Require an explicit pass
+        shell: bash
+        env:
+          RESULT: ${{ inputs.verdict }}
+        run: |
+          if [[ "$RESULT" != "OK" ]]; then
+            echo "Quality gate did not pass"
+            exit 1
+          fi
+          echo "Quality gate passed"
+
+  would-request-approval:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The rehearsal reached the approval boundary"

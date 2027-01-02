@@ -4,6 +4,8 @@ These five simulated interviews follow a release from Terraform to a customer re
 
 ## OPS-054
 
+[Full study guide](../study/ops-054/README.md) · [Runnable example](../study/ops-054/demo.py)
+
 ### Someone cancelled an apply. Can we clear the lock?
 
 At 10:02 the staging workflow printed “security group created.” At 10:03 someone cancelled it. At 10:05 the next run reports a state lock. AWS shows the new group, but the latest saved Terraform state has no entry for it.
@@ -20,6 +22,8 @@ Group workflows in the same repository by [shared state identity](https://docs.g
 
 ## OPS-078
 
+[Full study guide](../study/ops-078/README.md) · [Runnable example](../study/ops-078/demo.py)
+
 ### The Jenkins migration passed every test. Why block the release?
 
 For the same commit, Jenkins and GitHub Actions each report 126 passing tests. SonarQube rejects the change in both. Jenkins stops. Actions asks for production approval.
@@ -34,6 +38,8 @@ Keep untrusted pull requests on [isolated hosted runners](https://docs.github.co
 
 ## OPS-038
 
+[Full study guide](../study/ops-038/README.md) · [Runnable example](../study/ops-038/demo.py)
+
 ### Fargate stopped the task before the first application log
 
 Revision 41 still serves customers. Revision 42 stops with `CannotPullContainerError`. The candidate changed both the image and subnet. Someone suggests giving the application role administrator access.
@@ -47,6 +53,8 @@ Revision 41 still serves customers. Revision 42 stops with `CannotPullContainerE
 For this case, compare the build's recorded digest with ECR before correcting the reference. Register a revision pinned to the approved digest. Keep 41 serving until the replacement runs that digest, passes health checks and returns the expected inventory response.
 
 ## OPS-060
+
+[Full study guide](../study/ops-060/README.md) · [Runnable example](../study/ops-060/demo.py)
 
 ### Argo CD says Synced. Customers see 503.
 
@@ -63,6 +71,8 @@ Trace a customer request. The Service maps port 80 to target port 8080. Its sele
 If restart counts were rising, previous container logs and termination reasons would help distinguish an application crash from a liveness failure.
 
 ## OPS-090
+
+[Full study guide](../study/ops-090/README.md) · [Runnable example](../study/ops-090/demo.py)
 
 ### Four replicas requested, only two Ready, CPU looks low
 
