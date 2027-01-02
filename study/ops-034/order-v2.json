@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /orders/{id}",
+  "rawPath": "/orders/A17",
+  "pathParameters": {"id": "A17"},
+  "requestContext": {
+    "stage": "staging",
+    "requestId": "gw-7f",
+    "http": {"method": "GET", "path": "/orders/A17"}
+  }
+}

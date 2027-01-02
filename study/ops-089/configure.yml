@@ -1,0 +1,60 @@
+---
+- name: Prepare the Northstar web image
+  hosts: all
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Require the reviewed inputs
+      ansible.builtin.assert:
+        that:
+          - repo_release is match('^2023[.][0-9]+[.][0-9]+$')
+          - nginx_version_release is match('^[0-9A-Za-z._+~-]+$')
+          - git_commit is match('^[0-9a-f]{40}$')
+
+    - name: Ask the approved repository for one exact package
+      ansible.builtin.dnf:
+        name: "nginx-{{ nginx_version_release }}"
+        state: present
+        releasever: "{{ repo_release }}"
+
+    - name: Read the installed package version and release
+      ansible.builtin.command:
+        argv: [rpm, -q, --qf, '%{VERSION}-%{RELEASE}', nginx]
+      register: installed
+      changed_when: false
+
+    - name: Stop the build if the installed package differs
+      ansible.builtin.assert:
+        that:
+          - installed.stdout == nginx_version_release
+
+    - name: Save the source revision on the host
+      ansible.builtin.copy:
+        dest: /etc/northstar-revision
+        content: "{{ git_commit }}\n"
+        mode: '0644'
+
+    - name: Publish a small health response under the default Nginx root
+      ansible.builtin.copy:
+        dest: /usr/share/nginx/html/ready
+        content: "ready\n"
+        mode: '0644'
+
+    - name: Reject invalid server configuration
+      ansible.builtin.command: /usr/sbin/nginx -t
+      changed_when: false
+
+    - name: Start the reviewed binary and enable it at boot
+      ansible.builtin.systemd_service:
+        name: nginx
+        enabled: true
+        state: restarted
+
+    - name: Confirm this build host serves the intended page
+      ansible.builtin.uri:
+        url: http://127.0.0.1/ready
+        status_code: 200
+        return_content: true
+        use_proxy: false
+      register: probe
+      failed_when: (probe.status | default(0)) != 200 or (probe.content | default('') | trim) != 'ready'

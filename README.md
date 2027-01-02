@@ -2,13 +2,13 @@
 
 **Next exercise · [OPS-053 — Save a resource from an unexpected Terraform replacement](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/54)**
 
-[Four practical tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [Interview cases](#interview-cases) · [Previous work](#verified-work)
+[Five practical tickets](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues?q=is%3Aissue+is%3Aopen) · [Five study guides](#study-guides) · [Interview cases](#interview-cases) · [Previous work](#verified-work)
 
 Northstar is a fictional operations team. Our goal is to diagnose an incident, make one safe change and prove that the customer’s problem is fixed. The live labs use an AWS sandbox. The interview cases use supplied evidence and require no deployment.
 
 ## Practice order
 
-Only four exercises remain in this repository. Each adds a skill that is hard to demonstrate by talking alone. Stop when the evidence in the last column is clear.
+Five hands-on exercises remain in this repository. Each adds a skill that is hard to demonstrate by talking alone. Stop when the evidence in the last column is clear.
 
 | Order | Ticket | What went wrong? | What to demonstrate |
 | ---: | --- | --- | --- |
@@ -16,10 +16,31 @@ Only four exercises remain in this repository. Each adds a skill that is hard to
 | 2 | [OPS-092](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/94) · Terraform CI | A valid network change breaks an application assumption. | Extend the existing module test in a GitHub Actions PR. Show a failing check and the corrected run, plus what Checkov caught. |
 | 3 | [OPS-044](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/45) · CloudTrail and Python | An inbound security group rule changed. | Read the event with Boto3, identify the rule and compare it with current access. Handle failure and duplicate events. |
 | 4 | [OPS-085](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/86) · Docker and ECR | The base was patched but the service still runs the old package. | Rebuild one dependent image. Verify its digest, package version, scan result, health and rollback path. |
+| 5 | [OPS-035](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/36) · SQS and Lambda | A consumer fails on a new shipment format. | Recover one isolated DLQ event. Deliver it twice with the same event ID and prove that the inbox contains one row. |
 
-**Why these four?** The first two turn previous Terraform experience into a safe state change and a working PR check. The third turns an audit event into a reliable Python finding. The fourth proves which image actually shipped. The separate EKS project covers live Kubernetes scaling and GitOps. Keep that practice in one place.
+**Why these five?** The first two turn previous Terraform experience into a safe state change and a working PR check. The third turns an audit event into a reliable Python finding. The fourth proves which image actually shipped. The fifth tests a recovery decision where a careless retry could do the work twice. The separate EKS project covers live Kubernetes scaling and GitOps. Keep that practice in one place.
 
-**How we work.** Tan writes and runs the infrastructure and operations code. Trunks supplies the application, explains the symptom, demonstrates the reasoning and reviews one set of results. Use the console and CLI together where they help. Agree on the cost boundary and teardown before any deployment. Write the lab report only after checking the actual result and cleanup. Keep secrets, state and account details out of Git.
+**How we work.** Tan writes and runs the infrastructure and operations code. Trunks supplies the application, explains the symptom, demonstrates the reasoning and reviews one set of results. Use the console and CLI together where they help. Agree on the cost boundary and teardown before any deployment. Write the lab report only after checking the actual result and cleanup. A study guide can be read beforehand. It never counts as execution evidence. Keep secrets, state and account details out of Git.
+
+## Study guides
+
+Start with the symptom closest to your interview. Follow the example, predict the next observation, then try the interview questions aloud before reading the answers. Each guide includes a worked failure, a recovery decision and code you can inspect without an AWS account.
+
+| Guide | Question to take into the interview | Reference code | Mode |
+| --- | --- | --- | --- |
+| [OPS-089 · Golden AMIs](study/ops-089/README.md) | Why did the patch disappear when Auto Scaling replaced a server? | [Packer](study/ops-089/inventory.pkr.hcl) · [Ansible](study/ops-089/configure.yml) · [fleet check](study/ops-089/review.py) | Study |
+| [OPS-094 · AWS PrivateLink](study/ops-094/README.md) | How can an available endpoint still time out? | [Rule checker](study/ops-094/check_endpoint.py) · [Terraform](study/ops-094/consumer-rule.tf.example) | Study |
+| [OPS-095 · Transit Gateway](study/ops-095/README.md) | The server got the packet. Where did the reply go? | [Route simulator](study/ops-095/route_walk.py) | Study |
+| [OPS-034 · API Gateway](study/ops-034/README.md) | How can Lambda pass its test while customers get 502? | [Event](study/ops-034/order-v2.json) · [handler](study/ops-034/order_api.py) · [replay](study/ops-034/replay.py) | Study |
+| [OPS-035 · SQS and DLQ recovery](study/ops-035/README.md) | Can we replay a shipment safely when the first write may already have succeeded? | [Consumer](study/ops-035/consumer.py) · [replay](study/ops-035/replay.py) | Lab 5 |
+
+**Quick review before an interview.** Read PrivateLink and Transit Gateway together if the question is about connecting networks. Read API Gateway and SQS together if the question is about when a request really finished. Pair Golden AMIs with the [Auto Scaling investigation](tickets/OPS-017/01-scaling-incident.md) if the role involves patching a fleet.
+
+From the repository root, the optional command below runs the five Python demonstrations and their checks locally. It uses Python 3.9 or newer and makes no cloud calls. It does not run Packer, Ansible or Terraform.
+
+```bash
+python3 -B study/check_examples.py
+```
 
 ## Interview cases
 
@@ -48,20 +69,12 @@ These twelve conversations can be read in any order. Pick one related to the job
 
 ## Ticket reference
 
-The original 31 issues break down into 10 previously completed tickets, 4 open labs, 12 interview cases and 5 retired projects. Only the four open labs require practical work here. Closing a build as *not planned* records a scope decision. It does not certify that a lab was performed or an interview case mastered.
+The 31 issues now fall into **10 previously completed tickets, 5 open labs and 16 study-only topics**. The 16 comprise the first four guides above and the twelve interview cases. OPS-035 has a guide and counts once, as a lab. The closed build requests marked *not planned* are study material. They are separate from verified completions.
 
 <details>
-<summary>Previous work and retired projects</summary>
+<summary>Previously completed tickets</summary>
 
 **Previously completed** · [OPS-001](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/2) · [OPS-024](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/25) · [OPS-015](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/16) · [OPS-022](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/23) · [OPS-021](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/22) · [OPS-047](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/48) · [OPS-007](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/8) · [OPS-023](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/24) · [OPS-012](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/13) · [OPS-017](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/18)
-
-The following builds are outside the current AWS DevOps track. Reconsider one if a target role specifically requires it.
-
-- [OPS-089](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/91) · Golden AMI rollout with Packer — Keep the Ansible rollout and Auto Scaling evidence already available. A separate image factory is useful for a fleet engineering role.
-- [OPS-094](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/96) · PrivateLink endpoint service — The current course covers private connectivity through the S3 endpoint lab and the peering case. Publishing an endpoint service can wait for a role that owns one.
-- [OPS-095](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/97) · Transit Gateway segmentation — Building a routing hub has a high setup cost for this track. Return routing is covered in the peering case.
-- [OPS-034](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/35) · API Gateway route recovery — The existing Lambda and ALB exercises already practise separating invocation problems from application errors. A dedicated API Gateway drill can wait for a serverless role.
-- [OPS-035](https://github.com/Tech-Sayantan/aws-cloud-ops-lab/issues/36) · SQS dead-letter queue replay — A safe replay exercise needs message ownership and duplicate handling. Save that work for a role that operates queues.
 
 </details>
 

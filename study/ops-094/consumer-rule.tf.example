@@ -1,0 +1,18 @@
+# Consumer account only. Both groups are in the same VPC.
+# Review before using in a Terraform root that already configures the AWS provider.
+variable "endpoint_sg_id" {
+  type = string
+}
+
+variable "build_sg_id" {
+  type = string
+}
+
+resource "aws_vpc_security_group_ingress_rule" "catalog_from_build" {
+  security_group_id            = var.endpoint_sg_id
+  referenced_security_group_id = var.build_sg_id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+  description                  = "Approved build hosts to the catalog endpoint"
+}
